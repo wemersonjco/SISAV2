@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISAV - Sistema de Avaliações - Dr. Wemerson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        select, input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .table-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .table-header h3 {
+            color: #333;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        td input, td select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .whatsapp-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            background: #ff3742;
+            transform: scale(1.05);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Modal para gerenciar mensagens */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            margin: 0;
+        }
+
+        .close {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row input, .form-row textarea {
+            flex: 1;
+        }
+
+        .preview-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .message-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .message-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .message-text {
+            color: #666;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 8px 4px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 2% auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩺 SISAV - SISTEMA DE AVALIAÇÕES</h1>
+            <p>Dr. Wemerson - Gestão de Feedback de Pacientes</p>
+        </div>
+
+        <div class="content">
+            <div class="form-group">
+                <label for="localAtendimento">Local de Atendimento:</label>
+                <select id="localAtendimento">
+                    <option value="">Selecione o local de atendimento</option>
+                    <option value="Clínica IOCI">Clínica IOCI</option>
+                    <option value="Hospital Metropolitano">Hospital Metropolitano</option>
+                    <option value="HPSMC">HPSMC</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Lista de Pacientes</h3>
+                    <button class="btn-add" onclick="openMessageModal()">⚙️ Gerenciar Mensagens</button>
+                </div>
+                
+                <table id="pacientesTable">
+                    <thead>
+                        <tr>
+                            <th>Nome do Paciente</th>
+                            <th>Telefone</th>
+                            <th>Mensagem</th>
+                            <th>WhatsApp</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pacientesBody">
+                        <tr>
+                            <td><input type="text" placeholder="Digite o nome do paciente" class="nome-input"></td>
+                            <td><input type="tel" placeholder="(65) 99999-9999" class="telefone-input"></td>
+                            <td>
+                                <select class="message-select">
+                                    <option value="">Selecione uma mensagem</option>
+                                </select>
+                            </td>
+                            <td><button class="whatsapp-btn" disabled>WhatsApp</button></td>
+                            <td><button class="remove-btn" onclick="removeRow(this)">Remover</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-add" onclick="addRow()">➕ Adicionar Nova Linha</button>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processando...</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="clearForm()">🗑️ Limpar Formulário</button>
+                <button class="btn btn-primary" onclick="saveData()">💾 Salvar Dados</button>
+                <button class="btn" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white;" onclick="loadMessages()">🔄 Atualizar Mensagens</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para gerenciar mensagens -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Gerenciar Mensagens</h2>
+                <span class="close" onclick="closeMessageModal()">&times;</span>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; color: #333;">➕ Adicionar Nova Mensagem</h3>
+                <div class="form-row">
+                    <input type="text" id="newMessageTitle" placeholder="Título da mensagem (ex: Avaliação Ambulatório)" style="flex: 1;">
+                    <button class="preview-btn" onclick="previewMessage()">👀 Preview</button>
+                </div>
+                <textarea id="newMessageText" placeholder="Digite sua mensagem aqui..." rows="6" style="margin-bottom: 15px;"></textarea>
+                <button class="btn-add" onclick="addMessage()">✅ Adicionar Mensagem</button>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 15px; color: #333;">📋 Mensagens Cadastradas</h3>
+                <div id="messagesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configure aqui o ID da sua planilha do Google Sheets
+        const SPREADSHEET_ID = '1hymuhoq4mBcqs8ww4jaOftx-dsmCH33FBdFIBTTBuQI';
+        
+        // URL do seu Google Apps Script Web App - SUBSTITUA PELA SUA URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby32IX1lFfN6UHjITuhLXRODyQrq32kDpxeoIGHyOeqku-PEjzgkJZ_1sZ6gkkMBZlW/exec';
+        
+        // Variável global para armazenar as mensagens
+        let messageTemplates = [];
+        
+        // Função para formatar telefone
+        function formatPhone(phone) {
+            const cleaned = phone.replace(/\D/g, '');
+            if (cleaned.length === 11) {
+                return cleaned.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            } else if (cleaned.length === 10) {
+                return cleaned.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+            }
+            return phone;
+        }
+
+        // Função para gerar link do WhatsApp com mensagem personalizada
+        function generateWhatsAppLink(nome, telefone, messageTitleOrText) {
+            if (!nome || !telefone || !messageTitleOrText) return '#';
+            
+            const cleanPhone = telefone.replace(/\D/g, '');
+            const phoneWithCountry = cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone;
+            
+            // Buscar a mensagem completa baseada no título
+            let messageText = messageTitleOrText;
+            const template = messageTemplates.find(msg => msg.titulo === messageTitleOrText);
+            if (template) {
+                messageText = template.mensagem;
+            }
+            
+            // Substituir {NOME} pelo nome do paciente na mensagem
+            const personalizedMessage = messageText.replace(/{NOME}/g, nome);
+            
+            return `https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(personalizedMessage)}`;
+        }
+
+        // Função para adicionar nova linha
+        function addRow() {
+            const tbody = document.getElementById('pacientesBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><input type="text" placeholder="Digite o nome do paciente" class="nome-input"></td>
+                <td><input type="tel" placeholder="(65) 99999-9999" class="telefone-input"></td>
+                <td>
+                    <select class="message-select">
+                        <option value="">Selecione uma mensagem</option>
+                    </select>
+                </td>
+                <td><button class="whatsapp-btn" disabled>WhatsApp</button></td>
+                <td><button class="remove-btn" onclick="removeRow(this)">Remover</button></td>
+            `;
+            tbody.appendChild(newRow);
+            setupRowEventListeners(newRow);
+            updateMessageSelect(newRow.querySelector('.message-select'));
+        }
+
+        // Função para remover linha
+        function removeRow(button) {
+            const tbody = document.getElementById('pacientesBody');
+            if (tbody.children.length > 1) {
+                button.closest('tr').remove();
+            } else {
+                showMessage('Deve haver pelo menos uma linha na tabela.', 'error');
+            }
+        }
+
+        // Função para configurar event listeners em uma linha
+        function setupRowEventListeners(row) {
+            const nomeInput = row.querySelector('.nome-input');
+            const telefoneInput = row.querySelector('.telefone-input');
+            const messageSelect = row.querySelector('.message-select');
+            const whatsappBtn = row.querySelector('.whatsapp-btn');
+
+            telefoneInput.addEventListener('input', function() {
+                this.value = formatPhone(this.value);
+                updateWhatsAppButton(row);
+            });
+
+            nomeInput.addEventListener('input', function() {
+                updateWhatsAppButton(row);
+            });
+
+            messageSelect.addEventListener('change', function() {
+                updateWhatsAppButton(row);
+            });
+
+            function updateWhatsAppButton(row) {
+                const nome = row.querySelector('.nome-input').value.trim();
+                const telefone = row.querySelector('.telefone-input').value.trim();
+                const mensagem = row.querySelector('.message-select').value;
+                const whatsappBtn = row.querySelector('.whatsapp-btn');
+
+                if (nome && telefone && mensagem) {
+                    whatsappBtn.disabled = false;
+                    whatsappBtn.onclick = function() {
+                        window.open(generateWhatsAppLink(nome, telefone, mensagem), '_blank');
+                    };
+                } else {
+                    whatsappBtn.disabled = true;
+                    whatsappBtn.onclick = null;
+                }
+            }
+        }
+
+        // Função para atualizar os selects de mensagem
+        function updateMessageSelect(selectElement) {
+            const currentValue = selectElement.value;
+            selectElement.innerHTML = '<option value="">Selecione uma mensagem</option>';
+            
+            messageTemplates.forEach(template => {
+                const option = document.createElement('option');
+                option.value = template.titulo;
+                option.textContent = template.titulo;
+                selectElement.appendChild(option);
+            });
+            
+            // Restaurar valor selecionado se ainda existir
+            if (currentValue && messageTemplates.find(t => t.titulo === currentValue)) {
+                selectElement.value = currentValue;
+            }
+        }
+
+        // Função para abrir modal de mensagens
+        function openMessageModal() {
+            document.getElementById('messageModal').style.display = 'block';
+            displayMessagesList();
+        }
+
+        // Função para fechar modal de mensagens
+        function closeMessageModal() {
+            document.getElementById('messageModal').style.display = 'none';
+        }
+
+        // Função para carregar mensagens (simulação - você conectará com o Apps Script)
+        async function loadMessages() {
+            try {
+                document.getElementById('loading').style.display = 'block';
+                
+                // Simulação de carregamento - substitua pela conexão real
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Dados de exemplo - você substituirá pela resposta real da planilha
+                messageTemplates = [
+                    {
+                        titulo: "Avaliação Ambulatório",
+                        mensagem: `*Sua opinião é muito importante para mim!*
+
+Olá {NOME}, tudo bem?
+
+Foi um prazer atendê-lo(a) em consulta! Seu feedback é essencial para que eu possa continuar oferecendo um atendimento humanizado e de qualidade.
+
+Você poderia reservar um minutinho para deixar uma avaliação sobre sua experiência? Isso ajudará outras pessoas a conhecerem meu trabalho.
+
+👉 *Clique aqui para avaliar:*
+https://g.page/r/CRDO3ZyF7iw1EBM/review
+
+Agradeço muito sua contribuição!
+
+Um abraço,
+Dr. Wemerson`
+                    },
+                    {
+                        titulo: "Avaliação Cirurgia",
+                        mensagem: `*Como foi sua experiência cirúrgica?*
+
+Olá {NOME}!
+
+Espero que esteja se recuperando bem da cirurgia. Seu feedback sobre todo o processo é muito importante para mim.
+
+Se possível, gostaria que avaliasse nossa equipe e o atendimento recebido:
+
+👉 *Link para avaliação:*
+https://g.page/r/CRDO3ZyF7iw1EBM/review
+
+Qualquer dúvida sobre o pós-operatório, estarei à disposição.
+
+Dr. Wemerson`
+                    },
+                    {
+                        titulo: "Avaliação Internação",
+                        mensagem: `*Avaliação do atendimento hospitalar*
+
+{NOME}, como está sua recuperação?
+
+Durante sua internação, sempre busquei oferecer o melhor cuidado possível. Sua avaliação me ajuda a continuar melhorando.
+
+Por favor, compartilhe sua experiência:
+
+👉 *Deixe sua avaliação:*
+https://g.page/r/CRDO3ZyF7iw1EBM/review
+
+Muito obrigado pela confiança!
+
+Dr. Wemerson`
+                    },
+                    {
+                        titulo: "Orientações Pós-Operatório",
+                        mensagem: `Olá {NOME}! 👨‍⚕️
+
+Espero que esteja se recuperando bem da cirurgia.
+
+📋 *Lembrete importante das orientações:*
+
+• Mantenha o repouso conforme orientado
+• Tome os medicamentos nos horários corretos
+• Retorne para consulta na data agendada
+• Em caso de dúvidas, entre em contato
+
+Sua recuperação é nossa prioridade!
+
+Dr. Wemerson`
+                    }
+                ];
+                
+                updateAllMessageSelects();
+                displayMessagesList();
+                showMessage('Mensagens carregadas com sucesso!', 'success');
+                
+            } catch (error) {
+                console.error('Erro ao carregar mensagens:', error);
+                showMessage('Erro ao carregar mensagens. Usando mensagens padrão.', 'error');
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Função para atualizar todos os selects de mensagem
+        function updateAllMessageSelects() {
+            const selects = document.querySelectorAll('.message-select');
+            selects.forEach(select => {
+                updateMessageSelect(select);
+            });
+        }
+
+        // Função para exibir lista de mensagens no modal
+        function displayMessagesList() {
+            const listContainer = document.getElementById('messagesList');
+            listContainer.innerHTML = '';
+            
+            if (messageTemplates.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center; color: #666;">Nenhuma mensagem cadastrada ainda.</p>';
+                return;
+            }
+            
+            messageTemplates.forEach((template, index) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-item';
+                messageDiv.innerHTML = `
+                    <div class="message-title">${template.titulo}</div>
+                    <div class="message-text">${template.mensagem.substring(0, 200)}...</div>
+                    <button class="remove-btn" onclick="removeMessage(${index})" style="margin-top: 10px;">🗑️ Remover</button>
+                `;
+                listContainer.appendChild(messageDiv);
+            });
+        }
+
+        // Função para adicionar nova mensagem
+        function addMessage() {
+            const titulo = document.getElementById('newMessageTitle').value.trim();
+            const mensagem = document.getElementById('newMessageText').value.trim();
+            
+            if (!titulo || !mensagem) {
+                showMessage('Por favor, preencha o título e a mensagem.', 'error');
+                return;
+            }
+            
+            // Verificar se já existe uma mensagem com o mesmo título
+            if (messageTemplates.find(t => t.titulo === titulo)) {
+                showMessage('Já existe uma mensagem com este título!', 'error');
+                return;
+            }
+            
+            // Adicionar à lista local
+            messageTemplates.push({ titulo, mensagem });
+            
+            // Limpar campos
+            document.getElementById('newMessageTitle').value = '';
+            document.getElementById('newMessageText').value = '';
+            
+            // Atualizar interface
+            updateAllMessageSelects();
+            displayMessagesList();
+            
+            showMessage(`Mensagem "${titulo}" adicionada com sucesso!`, 'success');
+        }
+
+        // Função para remover mensagem
+        function removeMessage(index) {
+            if (confirm('Tem certeza que deseja remover esta mensagem?')) {
+                const removedTitle = messageTemplates[index].titulo;
+                messageTemplates.splice(index, 1);
+                updateAllMessageSelects();
+                displayMessagesList();
+                showMessage(`Mensagem "${removedTitle}" removida com sucesso!`, 'success');
+            }
+        }
+
+        // Função para preview da mensagem
+        function previewMessage() {
+            const mensagem = document.getElementById('newMessageText').value.trim();
+            if (!mensagem) {
+                showMessage('Digite uma mensagem para visualizar.', 'error');
+                return;
+            }
+            
+            const previewText = mensagem.replace(/{NOME}/g, 'João da Silva');
+            alert(`PREVIEW DA MENSAGEM:\n\n${previewText}`);
+        }
+
+        // Função para limpar formulário
+        function clearForm() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                document.getElementById('localAtendimento').value = '';
+                const tbody = document.getElementById('pacientesBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td><input type="text" placeholder="Digite o nome do paciente" class="nome-input"></td>
+                        <td><input type="tel" placeholder="(65) 99999-9999" class="telefone-input"></td>
+                        <td>
+                            <select class="message-select">
+                                <option value="">Selecione uma mensagem</option>
+                            </select>
+                        </td>
+                        <td><button class="whatsapp-btn" disabled>WhatsApp</button></td>
+                        <td><button class="remove-btn" onclick="removeRow(this)">Remover</button></td>
+                    </tr>
+                `;
+                setupRowEventListeners(tbody.querySelector('tr'));
+                updateMessageSelect(tbody.querySelector('.message-select'));
+                showMessage('Formulário limpo com sucesso!', 'success');
+            }
+        }
+
+        // Função para salvar dados
+        async function saveData() {
+            const local = document.getElementById('localAtendimento').value;
+            if (!local) {
+                showMessage('Por favor, selecione o local de atendimento.', 'error');
+                return;
+            }
+
+            const rows = document.querySelectorAll('#pacientesBody tr');
+            const dados = [];
+
+            for (let row of rows) {
+                const nome = row.querySelector('.nome-input').value.trim();
+                const telefone = row.querySelector('.telefone-input').value.trim();
+                const mensagem = row.querySelector('.message-select').value;
+
+                if (nome && telefone && mensagem) {
+                    dados.push({
+                        nome: nome,
+                        telefone: telefone,
+                        mensagem: mensagem,
+                        local: local,
+                        data: new Date().toLocaleString('pt-BR')
+                    });
+                }
+            }
+
+            if (dados.length === 0) {
+                showMessage('Por favor, preencha pelo menos um paciente com nome, telefone e mensagem.', 'error');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+
+            try {
+                // Simular salvamento (substitua pela integração real)
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                console.log('Dados que seriam salvos:', dados);
+                showMessage(`✅ Dados salvos com sucesso! ${dados.length} paciente(s) processado(s).`, 'success');
+                
+            } catch (error) {
+                console.error('Erro ao salvar:', error);
+                showMessage('Erro ao salvar os dados. Tente novamente.', 'error');
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Função para mostrar mensagens de status
+        function showMessage(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('messageModal');
+            if (event.target === modal) {
+                closeMessageModal();
+            }
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Sistema SISAV inicializado!');
+            
+            // Configurar event listeners da primeira linha
+            const initialRow = document.querySelector('#pacientesBody tr');
+            setupRowEventListeners(initialRow);
+            
+            // Carregar mensagens padrão
+            loadMessages();
+        });
+    </script>
+</body>
+</html>
